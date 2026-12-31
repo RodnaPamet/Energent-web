@@ -10,10 +10,14 @@
  * repositories and never fails on a change: it is something to read, and a
  * security fix something to port the same day.
  */
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+/** The repositories that files may come from. */
+const SOURCES = ['RodnaPamet/agri-saas', 'RodnaPamet/agrent-ios', 'RodnaPamet/islestone', 'RodnaPamet/inflect-compliance'];
 const VERDICTS = ['port', 'adapt', 'pattern'];
 
 const readManifest = (root) => JSON.parse(readFileSync(join(root, 'provenance/manifest.json'), 'utf8')).files;
@@ -42,27 +46,31 @@ export function manifestProblems(files, root) {
         if (!existsSync(join(root, row.target))) problems.push(`the file is gone: ${row.target}`);
         if (!/^[0-9a-f]{40}$/.test(row.commit ?? '')) problems.push(`no full commit: ${name}`);
         if (!/^[0-9a-f]{64}$/.test(row.sha256 ?? '')) problems.push(`no SHA-256 of the source: ${name}`);
+        if (!SOURCES.includes(row.repository)) problems.push(`not one of our source repositories: ${name}`);
         if (!VERDICTS.includes(row.verdict)) problems.push(`the verdict must be ${VERDICTS.join(', ')}: ${name}`);
         if (!row.change?.trim()) problems.push(`no note on what changed: ${name}`);
     }
     return problems;
 }
 
-async function drift(files) {
-    const results = await Promise.all(
-        files.map(async (row) => {
+/** Reads the newest state of each source repository from a copy in a temporary folder. */
+function drift(files) {
+    const work = mkdtempSync(join(tmpdir(), 'energent-provenance-'));
+    const results = [];
+    for (const source of SOURCES) {
+        const rows = files.filter((row) => row.repository === source);
+        if (!rows.length) continue;
+        const copy = join(work, source.replace('/', '-'));
+        const clone = spawnSync('git', ['clone', '--quiet', '--depth', '1', `https://github.com/${source}`, copy], { encoding: 'utf8', timeout: 180_000 });
+        for (const row of rows) {
             const name = `\`${row.repository}: ${row.source}\`, used in \`${row.target}\``;
-            try {
-                const answer = await fetch(`https://raw.githubusercontent.com/${row.repository}/HEAD/${row.source}`, { signal: AbortSignal.timeout(30_000) });
-                if (answer.status === 404) return { changed: `${name}: no longer there` };
-                if (!answer.ok) return { unread: `${name}: HTTP ${answer.status}` };
-                const now = createHash('sha256').update(Buffer.from(await answer.arrayBuffer())).digest('hex');
-                return now === row.sha256 ? {} : { changed: name };
-            } catch (error) {
-                return { unread: `${name}: ${error.message}` };
-            }
-        }),
-    );
+            const file = join(copy, row.source);
+            if (clone.status !== 0) results.push({ unread: `${name}: ${(clone.stderr || String(clone.error)).trim()}` });
+            else if (!existsSync(file)) results.push({ changed: `${name}: no longer there` });
+            else if (createHash('sha256').update(readFileSync(file)).digest('hex') !== row.sha256) results.push({ changed: name });
+        }
+    }
+    rmSync(work, { recursive: true, force: true });
     const changed = results.flatMap((r) => r.changed ?? []);
     const unread = results.flatMap((r) => r.unread ?? []);
     console.log(`${files.length} files, ${changed.length} changed at the source, ${unread.length} not read`);
@@ -74,7 +82,7 @@ if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
     const root = resolve(import.meta.dirname, '..');
     const files = readManifest(root);
     const [command, flag] = process.argv.slice(2);
-    if (command === 'drift') await drift(files);
+    if (command === 'drift') drift(files);
     else if (command === 'render' && !flag) writeFileSync(join(root, 'PROVENANCE.md'), page(files));
     else if (command === 'render' && flag === '--check') {
         const problems = manifestProblems(files, root);

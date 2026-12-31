@@ -1,0 +1,8 @@
+{
+  "$comment": [
+    "Advisories that scripts/audit-gate.mjs lets through because no fixed version exists.",
+    "Each entry has a reason, whether our code can reach the fault, a reviewBy date and a plan.",
+    "The gate fails on an unlisted advisory of moderate or higher, on an expired entry and on an entry that matches nothing."
+  ],
+  "allow": []
+}

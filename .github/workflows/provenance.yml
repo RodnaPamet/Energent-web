@@ -1,0 +1,32 @@
+name: Changes at the source
+
+# Once a month: which copied files changed in the repository they came from.
+# It opens one issue and never fails a pull request.
+on:
+  schedule:
+    - cron: '17 6 3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  drift:
+    name: Compare with the source
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare, and write one issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/check-provenance.mjs drift | tee report.md
+          grep -q ' 0 changed at the source, 0 not read' report.md && exit 0
+          title='Copied files that changed at their source'
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then gh issue edit "$number" --body-file report.md
+          else gh issue create --title "$title" --body-file report.md; fi

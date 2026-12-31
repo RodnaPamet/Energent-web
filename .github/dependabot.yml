@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    versioning-strategy: increase
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # The types follow the Node version we run (.nvmrc).
+      - dependency-name: '@types/node'
+        versions: ['>=23']
+      # TypeScript 7 is a new compiler: moved to on purpose, not by a weekly update.
+      - dependency-name: typescript
+        versions: ['>=7']
+  # Every action is pinned to a commit; this keeps the pins from growing old.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

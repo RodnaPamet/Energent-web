@@ -1,0 +1,68 @@
+{
+  "name": "energent-web",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "jest --selectProjects node jsdom",
+    "test:integration": "jest --selectProjects integration --runInBand",
+    "test:scripts": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "licence:check": "node scripts/licence-gate.mjs",
+    "audit:check": "node scripts/audit-gate.mjs",
+    "docs:check": "node scripts/check-docs.mjs",
+    "i18n:check": "node scripts/i18n-diff.mjs --check",
+    "provenance:render": "node scripts/check-provenance.mjs render",
+    "provenance:check": "node scripts/check-provenance.mjs render --check",
+    "provenance:drift": "node scripts/check-provenance.mjs drift",
+    "db:validate": "prisma validate",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run test:scripts && npm run docs:check && npm run i18n:check && npm run provenance:check && npm run db:validate && npm run licence:check"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "bullmq": "6.9.1",
+    "ioredis": "6.2.0",
+    "next": "16.5.3",
+    "next-intl": "4.17.5",
+    "pg": "8.22.0",
+    "prisma": "7.10.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@swc/core": "1.16.22",
+    "@swc/jest": "0.2.39",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@types/jest": "30.0.0",
+    "@types/node": "22.20.8",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "jest": "30.5.2",
+    "jest-environment-jsdom": "30.5.2",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.4"
+    },
+    "prisma": {
+      "mysql2": "3.27.0"
+    }
+  }
+}

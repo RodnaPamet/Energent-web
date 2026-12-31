@@ -1,0 +1,352 @@
+{
+  "sources": [
+    "RodnaPamet/agri-saas",
+    "RodnaPamet/agrent-ios",
+    "RodnaPamet/islestone",
+    "RodnaPamet/inflect-compliance"
+  ],
+  "files": [
+    {
+      "target": "docs/adr/README.md",
+      "repository": "RodnaPamet/islestone",
+      "source": "docs/adr/README.md",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "a198298c8a1933b176174a3593aeb257bd9b363315dc3cf4428d805d6f1ea766",
+      "verdict": "pattern",
+      "change": "Written new"
+    },
+    {
+      "target": "docs/vocabulary.md",
+      "repository": "RodnaPamet/islestone",
+      "source": "docs/adr/0006-vocabulary.md",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "dd1a676ac15fce284c170ddfc36c872defebe40d1ed4777d2c1ba29ed54ccec5",
+      "verdict": "pattern",
+      "change": "Our own words"
+    },
+    {
+      "target": "scripts/licence-gate.mjs",
+      "repository": "RodnaPamet/islestone",
+      "source": "scripts/licence-gate.mjs",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "1cb162116793833ddf6682b5adc4e4f071d562417fc80ebdbcf66fed4214a88a",
+      "verdict": "adapt",
+      "change": "The policy text names Annex C.11; the rules are unchanged"
+    },
+    {
+      "target": "scripts/licence-gate.d.mts",
+      "repository": "RodnaPamet/islestone",
+      "source": "scripts/licence-gate.d.mts",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "67bb5cd3a19cc096b46c810a27e3c1cdad77b69f2aee193edc6bf75e099994ed",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": "scripts/licence-exemptions.json",
+      "repository": "RodnaPamet/islestone",
+      "source": "scripts/licence-exemptions.json",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "8d8a4d6e0ba1a436a222b02708bc9d167120d5ef88afea8ab3f07925daa2e68d",
+      "verdict": "pattern",
+      "change": "The format only; our own entries"
+    },
+    {
+      "target": "scripts/audit-gate.mjs",
+      "repository": "RodnaPamet/islestone",
+      "source": "scripts/audit-gate.mjs",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "974a0437c6d120a5205ce740c35c2bf37b245afd6f7d79bee031cb7258aaecab",
+      "verdict": "adapt",
+      "change": "Comments shortened"
+    },
+    {
+      "target": "security/audit-allowlist.json",
+      "repository": "RodnaPamet/islestone",
+      "source": "security/audit-allowlist.json",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "147dff76045b3972afe7ffafe0d9158abb29289a7bbf2f6c1d3febac4448827e",
+      "verdict": "pattern",
+      "change": "The format only; empty"
+    },
+    {
+      "target": "tests/unit/licence-gate.test.ts",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/unit/licence-gate.test.ts",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "5a8d5abfb555720ce482b868c88efbf4bf68c547928b3f4d007beda791ddf0b0",
+      "verdict": "adapt",
+      "change": "Names, the index format of our records and the list of files it expects"
+    },
+    {
+      "target": "tests/unit/audit-gate-registry-unavailable.test.ts",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/unit/audit-gate-registry-unavailable.test.ts",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "728a9cb96cce840cfaab985ba8b6f2eaceb6bb5c2c49c42451b6eddf141cd790",
+      "verdict": "port",
+      "change": "Comments shortened"
+    },
+    {
+      "target": "tests/helpers/git-files.ts",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/helpers/git-files.ts",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "ed97e709f0462b339267f500a3d513f97bd8129a5d9e85f2f055b0fac64bbbd3",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": "jest.config.mjs",
+      "repository": "RodnaPamet/islestone",
+      "source": "jest.config.mjs",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "1b30e50baa5f8ca51f5a0f62e801ff6740aba1f3e0ece8566b97ddbbccef35bc",
+      "verdict": "adapt",
+      "change": "Only the three projects and the compiler"
+    },
+    {
+      "target": "eslint.config.mjs",
+      "repository": "RodnaPamet/islestone",
+      "source": "eslint.config.mjs",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "8ef9900e3f4e2b2597a8aafc21ceaa264fa989d5edc72693a8662bf9fd41927c",
+      "verdict": "adapt",
+      "change": "Only the general rules"
+    },
+    {
+      "target": "prisma.config.ts",
+      "repository": "RodnaPamet/agri-saas",
+      "source": "prisma.config.ts",
+      "commit": "654a292007883f2a478c09d1dad229934d7f94fc",
+      "sha256": "c956c898671f1aa27efbc62409208b177e379eace63f96838a16a8ef58c7473a",
+      "verdict": "adapt",
+      "change": "One address, for migrations only"
+    },
+    {
+      "target": "prisma/schema/base.prisma",
+      "repository": "RodnaPamet/agri-saas",
+      "source": "prisma/schema/base.prisma",
+      "commit": "654a292007883f2a478c09d1dad229934d7f94fc",
+      "sha256": "862f2107b46f5b9601e18ed26858eeebdabe6637ff16ea2e0665964e07095518",
+      "verdict": "port",
+      "change": "Comments written new"
+    },
+    {
+      "target": "src/i18n.ts",
+      "repository": "RodnaPamet/agri-saas",
+      "source": "src/i18n.ts",
+      "commit": "654a292007883f2a478c09d1dad229934d7f94fc",
+      "sha256": "e13216f02c531346ba9d4d0b101563b3c7f7c6113d93b792420abb2965ed1ea4",
+      "verdict": "adapt",
+      "change": "Bulgarian by default; one set of texts for every page"
+    },
+    {
+      "target": "src/lib/i18n/locales.ts",
+      "repository": "RodnaPamet/agri-saas",
+      "source": "src/lib/i18n/locales.ts",
+      "commit": "654a292007883f2a478c09d1dad229934d7f94fc",
+      "sha256": "99d7a35d1cd011636c5548d69d673f538e101cc4f316cd8f874194cdf2307a6b",
+      "verdict": "adapt",
+      "change": "Bulgarian first and default; new cookie name"
+    },
+    {
+      "target": "src/lib/i18n/messages.ts",
+      "repository": "RodnaPamet/agri-saas",
+      "source": "src/lib/i18n/server-messages.ts",
+      "commit": "654a292007883f2a478c09d1dad229934d7f94fc",
+      "sha256": "a3eada3d70fc47e3876fb8315fdb7a32b5e4cad589682601287caab55329391a",
+      "verdict": "adapt",
+      "change": "Falls back to Bulgarian; pages and mail use one loader"
+    },
+    {
+      "target": "src/lib/i18n/messages.ts",
+      "repository": "RodnaPamet/agri-saas",
+      "source": "src/lib/i18n/bundles.ts",
+      "commit": "654a292007883f2a478c09d1dad229934d7f94fc",
+      "sha256": "1bea443cb7289758487338f5baef444478c3950103e2a724a3f1345d6c9115e5",
+      "verdict": "pattern",
+      "change": "Our own list of files"
+    },
+    {
+      "target": "src/lib/i18n/crash-copy.ts",
+      "repository": "RodnaPamet/agri-saas",
+      "source": "src/lib/i18n/crash-copy.ts",
+      "commit": "654a292007883f2a478c09d1dad229934d7f94fc",
+      "sha256": "b8d6400364df31c26db110ca8c99c2fb4a3f2bdb15636333e366a90bc859bae7",
+      "verdict": "adapt",
+      "change": "Bulgarian by default; new texts"
+    },
+    {
+      "target": "src/lib/i18n/format-number.ts",
+      "repository": "RodnaPamet/agri-saas",
+      "source": "src/lib/number-format.ts",
+      "commit": "654a292007883f2a478c09d1dad229934d7f94fc",
+      "sha256": "dd919fd0617af9220f5ffaec9d575ddf2a089c0fde330b38c58e0c406e49e9b4",
+      "verdict": "adapt",
+      "change": "Exact decimals only; the short English formats left out"
+    },
+    {
+      "target": "src/lib/i18n/format-date.ts",
+      "repository": "RodnaPamet/agri-saas",
+      "source": "src/lib/format-date.ts",
+      "commit": "654a292007883f2a478c09d1dad229934d7f94fc",
+      "sha256": "9a166337d0bc5a4411b5426b8f2a161afb832896815c2f0af755753913a30b8d",
+      "verdict": "pattern",
+      "change": "Five styles; no English default"
+    },
+    {
+      "target": "src/app/global-error.tsx",
+      "repository": "RodnaPamet/agri-saas",
+      "source": "src/app/global-error.tsx",
+      "commit": "654a292007883f2a478c09d1dad229934d7f94fc",
+      "sha256": "c0e27b3b8f227ff92afe8e8ceb6e15c5a1eff826e295a009d9c3807e713ae29d",
+      "verdict": "adapt",
+      "change": "Plain markup; no error service yet"
+    },
+    {
+      "target": "scripts/i18n-diff.mjs",
+      "repository": "RodnaPamet/agri-saas",
+      "source": "scripts/i18n-diff.mjs",
+      "commit": "654a292007883f2a478c09d1dad229934d7f94fc",
+      "sha256": "01bce2305e9d5c67fee8abb6ad1ce83ea11b97394b9e85210eaf86fab032fa02",
+      "verdict": "pattern",
+      "change": "Bulgarian is the reference"
+    },
+    {
+      "target": ".github/workflows/ci.yml",
+      "repository": "RodnaPamet/islestone",
+      "source": ".github/workflows/ci.yml",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "73bee1e9ed4c820f5a351cf6a1849006878f1243bf2e9d2fc4ad80a84bf83398",
+      "verdict": "pattern",
+      "change": "Written new"
+    },
+    {
+      "target": "tests/fixtures/licence-gate/README.md",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/fixtures/licence-gate/README.md",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "80db8e3b80e1def1ad87036ecc297015e6bd81a666e86ce065c677c32573055f",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": "tests/fixtures/licence-gate/installed-manifests.json",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/fixtures/licence-gate/installed-manifests.json",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "c092c8ca2619edb74cfd5995cf7dbfd308c8d7f1fa38ee2885d0ba84f378307d",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": "tests/fixtures/licence-gate/lockfiles/dev-only-gpl.lock.json",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/fixtures/licence-gate/lockfiles/dev-only-gpl.lock.json",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "f7928596ab8c8bafcfe36de8688f3d92e1e3cde35216c82a60cd5725fe6cfde1",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": "tests/fixtures/licence-gate/lockfiles/installed-fallback.lock.json",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/fixtures/licence-gate/lockfiles/installed-fallback.lock.json",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "f6bac46047520e03c89ddba646374d9d193b93e0c89da7f72d182aca6edac148",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": "tests/fixtures/licence-gate/lockfiles/planted-gpl.lock.json",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/fixtures/licence-gate/lockfiles/planted-gpl.lock.json",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "4dd493c2017d6b7133fad2d1bf83225c726d540b71765ec92e05121920638e3d",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": "tests/fixtures/licence-gate/lockfiles/tree-shapes.lock.json",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/fixtures/licence-gate/lockfiles/tree-shapes.lock.json",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "b39a22d48b6d8634b7e22ea8fc6ea6eced4d0e6703b12ffff503eeefb4580233",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": "tests/fixtures/licence-gate/root/docs/adr/0097-fixture-proposed.md",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/fixtures/licence-gate/root/docs/adr/0097-fixture-proposed.md",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "fc98754db52c4cf2d702dcac76a08ccacda4345b7bc1300c95a2496f301af6a2",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": "tests/fixtures/licence-gate/root/docs/adr/0098-fixture-unrelated.md",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/fixtures/licence-gate/root/docs/adr/0098-fixture-unrelated.md",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "a2d23743768d21eb7c0a8caacbee563b9ebe3c592277873c741fdf367f474082",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": "tests/fixtures/licence-gate/root/docs/adr/0099-fixture-exemption.md",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/fixtures/licence-gate/root/docs/adr/0099-fixture-exemption.md",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "5ed0f0733d0273084c17366e822af9cc78eddcde83c2f168a1323a969e500ca7",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": "tests/fixtures/licence-gate/sources/clean.tsx",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/fixtures/licence-gate/sources/clean.tsx",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "cd42e61cdc76ef088bf9b2fc9ffffcad346343379fee9889091224d9c1e0b680",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": "tests/fixtures/licence-gate/sources/division.js",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/fixtures/licence-gate/sources/division.js",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "fe3a3920c6c1e16a3322c3bd85af6e01b408e1f7eeb494e3aafc3afed31715b5",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": "tests/fixtures/licence-gate/sources/jsx-backtick.tsx",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/fixtures/licence-gate/sources/jsx-backtick.tsx",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "c75de03ccb1872561cd633e4e255dc1d6d9f5fffbca247052eb1c6409ac23feb",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": "tests/fixtures/licence-gate/sources/jsx-comment.tsx",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/fixtures/licence-gate/sources/jsx-comment.tsx",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "9312d4d5b29fb05eafb23b4d4454666219c9e1024182a1cd1446aa4462cf8621",
+      "verdict": "port",
+      "change": "Unchanged"
+    },
+    {
+      "target": "tests/fixtures/licence-gate/sources/violations.ts",
+      "repository": "RodnaPamet/islestone",
+      "source": "tests/fixtures/licence-gate/sources/violations.ts",
+      "commit": "c5b9aaaefeab77ad55b99b60f12a113cf4f2378d",
+      "sha256": "d88de1dba905894031a884156a9640d6e7ff3c76819d1f56f6d3af2ae5ec8ec2",
+      "verdict": "port",
+      "change": "Unchanged"
+    }
+  ]
+}

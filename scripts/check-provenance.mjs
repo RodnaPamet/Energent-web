@@ -16,11 +16,10 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-/** The repositories that files may come from. */
-const SOURCES = ['RodnaPamet/agri-saas', 'RodnaPamet/agrent-ios', 'RodnaPamet/islestone', 'RodnaPamet/inflect-compliance'];
 const VERDICTS = ['port', 'adapt', 'pattern'];
 
-const readManifest = (root) => JSON.parse(readFileSync(join(root, 'provenance/manifest.json'), 'utf8')).files;
+/** `sources` names the repositories that files may come from, `files` the files. */
+const readManifest = (root) => JSON.parse(readFileSync(join(root, 'provenance/manifest.json'), 'utf8'));
 
 export function page(files) {
     const rows = [...files].sort((a, b) => (`${a.target} ${a.source}` < `${b.target} ${b.source}` ? -1 : 1));
@@ -36,7 +35,7 @@ ${rows.map((row) => `| \`${row.target}\` | \`${row.repository}: ${row.source}\` 
 `;
 }
 
-export function manifestProblems(files, root) {
+export function manifestProblems(files, root, sources) {
     const problems = [];
     const seen = new Set();
     for (const row of files) {
@@ -46,7 +45,7 @@ export function manifestProblems(files, root) {
         if (!existsSync(join(root, row.target))) problems.push(`the file is gone: ${row.target}`);
         if (!/^[0-9a-f]{40}$/.test(row.commit ?? '')) problems.push(`no full commit: ${name}`);
         if (!/^[0-9a-f]{64}$/.test(row.sha256 ?? '')) problems.push(`no SHA-256 of the source: ${name}`);
-        if (!SOURCES.includes(row.repository)) problems.push(`not one of our source repositories: ${name}`);
+        if (!sources.includes(row.repository)) problems.push(`not one of our source repositories: ${name}`);
         if (!VERDICTS.includes(row.verdict)) problems.push(`the verdict must be ${VERDICTS.join(', ')}: ${name}`);
         if (!row.change?.trim()) problems.push(`no note on what changed: ${name}`);
     }
@@ -54,10 +53,10 @@ export function manifestProblems(files, root) {
 }
 
 /** Reads the newest state of each source repository from a copy in a temporary folder. */
-function drift(files) {
+function drift(sources, files) {
     const work = mkdtempSync(join(tmpdir(), 'energent-provenance-'));
     const results = [];
-    for (const source of SOURCES) {
+    for (const source of sources) {
         const rows = files.filter((row) => row.repository === source);
         if (!rows.length) continue;
         const copy = join(work, source.replace('/', '-'));
@@ -80,12 +79,12 @@ function drift(files) {
 
 if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
     const root = resolve(import.meta.dirname, '..');
-    const files = readManifest(root);
+    const { sources, files } = readManifest(root);
     const [command, flag] = process.argv.slice(2);
-    if (command === 'drift') drift(files);
+    if (command === 'drift') drift(sources, files);
     else if (command === 'render' && !flag) writeFileSync(join(root, 'PROVENANCE.md'), page(files));
     else if (command === 'render' && flag === '--check') {
-        const problems = manifestProblems(files, root);
+        const problems = manifestProblems(files, root, sources);
         if (readFileSync(join(root, 'PROVENANCE.md'), 'utf8') !== page(files)) problems.push('PROVENANCE.md is out of date: run npm run provenance:render');
         for (const problem of problems) console.log(problem);
         console.log(`${files.length} files recorded, ${problems.length} problem(s)`);

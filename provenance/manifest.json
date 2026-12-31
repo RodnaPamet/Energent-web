@@ -1,4 +1,10 @@
 {
+  "sources": [
+    "RodnaPamet/agri-saas",
+    "RodnaPamet/agrent-ios",
+    "RodnaPamet/islestone",
+    "RodnaPamet/inflect-compliance"
+  ],
   "files": [
     {
       "target": "docs/adr/README.md",

@@ -1,6 +1,6 @@
 # 0009 Third-party licence exceptions
 
-Status: Proposed (2026-12-31)
+Status: Accepted (2026-12-31)
 
 ## Context
 

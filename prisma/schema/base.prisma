@@ -1,0 +1,10 @@
+// The generator and the database. The models come with the second pull request
+// of sub-phase 1.1, one file for each area, beside this one.
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+}

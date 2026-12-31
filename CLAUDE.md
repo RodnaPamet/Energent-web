@@ -1,6 +1,26 @@
 # CLAUDE.md
 
-**Where things are.** A sub-phase, gate or front section named in a prompt is read in `docs/roadmap/` (its `README.md` says which file), an annex in `docs/annexes/`, a decision in `docs/adr/` and `docs/decisions.md`, a word in `docs/vocabulary.md`, the result of an earlier gate in `docs/hardening/`. The law register, licences, interviews and cost notes are in `groundwork/`. Real contracts, statements and meter files never enter Git. This repository holds documents only until sub-phase 1.1. Run `node scripts/check-docs.mjs` after changing a document and `node --test tests/*.test.mjs` after changing that script.
+**Where things are.** A sub-phase, gate or front section named in a prompt is read in `docs/roadmap/` (its `README.md` says which file), an annex in `docs/annexes/`, a decision in `docs/adr/` and `docs/decisions.md`, a word in `docs/vocabulary.md`, the result of an earlier gate in `docs/hardening/`. The law register, licences, interviews and cost notes are in `groundwork/`. Real contracts, statements and meter files never enter Git. This repository holds the documents and, since the first part of sub-phase 1.1, the skeleton of the server: configuration, the language layer, the checks and two pages. There is no database, API, account or design yet.
+
+**Commands** (Node 22, `npm ci` first)
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | The server on your machine |
+| `npm run verify` | Lint, types, tests and every check that needs no service |
+| `npm test` | Unit tests, guards and rendered tests; `npm run test:scripts` tests the scripts |
+| `docker compose up -d`, then `VALKEY_URL=redis://127.0.0.1:6379 npm run test:integration` | A real job on Valkey |
+| `npm run build`, then `npm run test:e2e` | The pages in a browser that asks for English; `PW_CHROMIUM_PATH` names a browser you already have |
+| `npm run licence:check`, `npm run audit:check` | Licences of all packages, known weaknesses |
+| `npm run docs:check`, `npm run i18n:check` | Links and records, Bulgarian against English |
+
+**What the skeleton asks of new code**
+- *Texts* stand in `messages/bg/` first, then `messages/en/`; a new file joins `BUNDLES` in `src/lib/i18n/messages.ts`. A value that is the same in both languages, such as a name, is listed with its reason in `messages/not-translated.json`. Text sent to a person goes through `translateFor` with that person's language, or `null` when it is not known. No text for people stands in code.
+- *Language* comes from `src/lib/i18n/locales.ts` alone. Nothing reads the browser's language, and no other file writes `'en'`.
+- *Numbers and moments* for a person go through `formatDecimal`, `formatEur` and `formatMoment`. The first two take decimal text and refuse anything else.
+- *Names*: a customer is `Company` and a plant is `Plant`. A guard fails on the names of the source products, on "farm" and on "tenant" in our own code.
+- *Ported files* get a row in `provenance/manifest.json`, then `npm run provenance:render`. Never edit `PROVENANCE.md` by hand.
+- *Packages* have exact versions. A licence that is not on the list needs an accepted record (ADR 0009). The two `overrides` in `package.json` move the Prisma command line off versions with known weaknesses: `effect` (GHSA-7589-6fvf-x4pw) and `mysql2` (GHSA-f763-mv98-7rv9). Remove each when Prisma asks for a repaired version itself.
 
 You are building **Energent**, a Bulgarian iPhone app and its server for owners of solar and wind plants. Repositories: `energent-web` (Next.js, TypeScript, Prisma, Postgres, Valkey, BullMQ) and `energent-ios` (SwiftUI, iOS 17, Swift 6). Reference repositories, read only: `agri-saas`, `agrent-ios`, `islestone`, `inflect-compliance`.
 

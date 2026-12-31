@@ -36,6 +36,7 @@ A recommendation that the owner accepts may also change the roadmap; [after-acce
 | 0006 | [Comparison method and wording](0006-comparison-method-and-wording.md) | Proposed | Market value, the parts of the gap, status and coverage, banned words | 0.2 |
 | 0007 | [Rules as data](0007-rules-as-data.md) | Proposed | How levies, thresholds and legal deadlines are stored, checked and shown | 0.5 |
 | 0008 | [Read-only and the control ladder](0008-read-only-and-the-control-ladder.md) | Proposed | No command to a plant before Phase 11, then three rungs, each with its gate | 0.4 |
+| 0009 | [Third-party licence exceptions](0009-third-party-licence-exceptions.md) | Proposed | Which packages may be used although their licence is not on the allow-list | 1.1 |
 
 ## Template
 

@@ -1,0 +1,8 @@
+# For work on your own machine: `docker compose up -d`. The database with its
+# two roles comes with the second pull request of sub-phase 1.1.
+services:
+  valkey:
+    image: valkey/valkey:8.1-alpine
+    ports: ['127.0.0.1:6379:6379']
+    # BullMQ needs a store that never throws a job away.
+    command: ['valkey-server', '--maxmemory-policy', 'noeviction']

@@ -12,6 +12,7 @@
 | `docker compose up -d`, then `VALKEY_URL=redis://127.0.0.1:6379 npm run test:integration` | A real job on Valkey |
 | `npm run build`, then `npm run test:e2e` | The pages in a browser that asks for English; `PW_CHROMIUM_PATH` names a browser you already have |
 | `npm run licence:check`, `npm run audit:check` | Licences of all packages, known weaknesses |
+| `scripts/scan-secrets.sh` | Passwords and keys in the whole Git history (Linux) |
 | `npm run docs:check`, `npm run i18n:check` | Links and records, Bulgarian against English |
 
 **What the skeleton asks of new code**
@@ -20,6 +21,7 @@
 - *Numbers and moments* for a person go through `formatDecimal`, `formatEur` and `formatMoment`. The first two take decimal text and refuse anything else.
 - *Names*: a customer is `Company` and a plant is `Plant`. A guard fails on the names of the source products, on "farm" and on "tenant" in our own code.
 - *Ported files* get a row in `provenance/manifest.json`, then `npm run provenance:render`. Never edit `PROVENANCE.md` by hand.
+- *Security checks* run on every pull request (`.github/workflows/security.yml`): secrets in the whole history, new packages with known weaknesses, and CodeQL. Repair a finding; never switch a check off to get past it.
 - *Packages* have exact versions. A licence that is not on the list needs an accepted record (ADR 0009). The two `overrides` in `package.json` move the Prisma command line off versions with known weaknesses: `effect` (GHSA-7589-6fvf-x4pw) and `mysql2` (GHSA-f763-mv98-7rv9). Remove each when Prisma asks for a repaired version itself.
 
 You are building **Energent**, a Bulgarian iPhone app and its server for owners of solar and wind plants. Repositories: `energent-web` (Next.js, TypeScript, Prisma, Postgres, Valkey, BullMQ) and `energent-ios` (SwiftUI, iOS 17, Swift 6). Reference repositories, read only: `agri-saas`, `agrent-ios`, `islestone`, `inflect-compliance`.
